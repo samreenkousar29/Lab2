@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Management System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            background: url('https://i.pinimg.com/736x/cd/4b/54/cd4b54e4ac2950d1e18dffe5f056a625.jpg') no-repeat center center fixed;
+            background-size: cover;
+        }
+
+        header {
+            background-color: rgba(244, 168, 161, 0.8); /* Semi-transparent Pink Sand */
+            color: #fff;
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        header img {
+            max-width: 150px;
+            vertical-align: middle;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            display: inline-block;
+            vertical-align: middle;
+            margin-left: 20px;
+        }
+
+        nav {
+            margin-top: 10px;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        nav ul li {
+            display: inline-block;
+            margin: 0 10px;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1em;
+            padding: 10px 20px; /* Increased padding for better button appearance */
+            background: #e36f6c; /* Darker Pink Sand */
+            border-radius: 5px;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            display: inline-block;
+        }
+
+        nav ul li a:hover {
+            background: #d4554c; /* Even Darker Pink Sand */
+            text-decoration: none;
+            transform: translateY(-3px); /* Slight lift effect */
+        }
+
+        nav ul li a:active {
+            background: #c43d3a; /* Even Darker Pink Sand for active state */
+            transform: translateY(1px); /* Slight depress effect */
+        }
+
+        main {
+            padding: 40px 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        section {
+            background: rgba(255, 255, 255, 0); /* Slightly transparent white */
+            padding: 30px;
+            margin: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .container {
+            background: transparent; /* Pure transparent */
+        }
+
+        .box-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .box {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 300px;
+            height: 300px; /* Set fixed height for square boxes */
+            text-align: center;
+            transition: transform 0.3s ease;
+            overflow: hidden;
+        }
+
+        .box img {
+            width: 100%;
+            height: 150px; /* Adjust height as needed */
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .box h3 {
+            margin-top: 0;
+            color: #e36f6c; /* Darker Pink Sand */
+        }
+
+        .box p {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        form label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: #e36f6c; /* Darker Pink Sand */
+        }
+
+        form input,
+        form textarea {
+            width: calc(100% - 22px);
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        form button {
+            background-color: #e36f6c; /* Darker Pink Sand */
+            color: #fff;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: background-color 0.3s ease;
+        }
+
+        form button:hover {
+            background-color: #d4554c; /* Even Darker Pink Sand */
+        }
+
+        footer {
+            background-color: rgba(244, 168, 161, 0.8); /* Semi-transparent Pink Sand */
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            bottom: 0;
+            box-shadow: 0 -4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        .star-button-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .star-button {
+            background-color: #ffd700; /* Gold color for star */
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            padding: 15px;
+            font-size: 2em;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .star-button:hover {
+            background-color: #f0c30f; /* Slightly darker gold */
+            transform: scale(1.1); /* Slightly larger on hover */
+        }
+
+        .star-button:active {
+            background-color: #e0b90f; /* Even darker gold for active state */
+            transform: scale(1); /* Return to normal size */
+        }
+
+        @media (max-width: 768px) {
+            nav ul li {
+                display: block;
+                margin: 10px 0;
+            }
+
+            header h1 {
+                font-size: 2em;
+            }
+
+            .box-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            form input,
+            form textarea {
+                width: calc(100% - 20px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <img src="https://logowik.com/content/uploads/images/brainstorm-creative.jpg" alt="School Logo">
+            <h1>School Management System </h1>
+            <nav>
+                <ul>
+                    
+                    <li><a href="mpage.html">Home</a></li>
+                    <li><a href="admin login.html">Admin Login</a></li>
+                    <li><a href="index.html">E-Books</a></li>
+                    <li><a href="feedback pg.html">Feedback</a></li>
+                    <li><a href="aboutUs.html">About Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <section>
+            <div class="box-container">
+                <div class="box">
+                    <img src="https://thumbs.dreamstime.com/b/our-vision-drawn-white-brick-wall-d-inscription-modern-illustation-blue-arrow-hand-icons-around-brickwall-89018617.jpg" alt="Vision Image">
+                    <h3>Our Vision</h3>
+                    <p>We aim to provide quality education and holistic development to all our students, preparing them for a successful future. Our vision includes fostering creativity, critical thinking, and a lifelong love of learning.</p>
+                </div>
+                <div class="box">
+                    <img src="https://www.shutterstock.com/image-vector/open-book-stair-graduation-cap-600nw-1185117667.jpg" alt="Academic Programs Image">
+                    <h3>Academic Programs</h3>
+                    <p>We offer a wide range of academic programs from primary to higher education, including specialized courses and extracurricular activities. Our programs are designed to cater to diverse learning needs and interests.</p>
+                </div>
+                <div class="box">
+                    <img src="https://ahduni.edu.in/site/assets/files/7325/760_x_540_amsom_faculty.1400x0.webp" alt="Faculty Image">
+                    <h3>Faculty</h3>
+                    <p>Our faculty consists of highly qualified and experienced professionals dedicated to fostering a supportive and challenging learning environment. They are committed to helping each student reach their full potential.</p>
+                </div>
+                <div class="box">
+                    <img src="data:image/jpeg;base64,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" alt="Facilities Image">
+                    <h3>Facilities</h3>
+                    <p>Our school provides state-of-the-art facilities, including modern classrooms, a library, laboratories, and sports facilities to enhance student learning and growth. We strive to create an environment conducive to both academic and personal development.</p>
+                </div>
+            </div>
+            <div class="star-button-container">
+                <button class="star-button">⭐</button>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2024 School Management System. All rights reserved.</p>
+    </footer>
+</body>
+</html>
